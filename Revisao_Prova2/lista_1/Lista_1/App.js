@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Button,
   StyleSheet,
@@ -6,38 +7,24 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { NavigationContainer } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
-import Inicio from "./screens/Inicio";
-import Perfil from "./screens/Perfil";
-const Tab = createBottomTabNavigator();
+import Contador from "./components/Contador";
 
 export default function App() {
+  const [contadorA, setContadorA] = useState(0);
+  const [contadorB, setContadorB] = useState(0);
   return (
-    <NavigationContainer>
-      <Tab.Navigator>
-        <Tab.Screen
-          name="Inicio"
-          component={Inicio}
-          options={{
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name="home" size={size} color={color} />
-            ),
-          }}
-        />
-        <Tab.Screen
-          name="Perfil"
-          component={Perfil}
-          options={{
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name="person" size={size} color={color} />
-            ),
-          }}
-        />
-      </Tab.Navigator>
-    </NavigationContainer>
+    <View style={estilo.container}>
+      <Contador
+        nome="Contador A"
+        contador={contadorA}
+        onIncrementar={() => (setContadorA(contadorA + 1))}
+      />
+      <Contador
+        nome="Contador B"
+        contador={contadorB}
+        onIncrementar={() => (setContadorB(contadorB + 1))}
+      />
+    </View>
   );
 }
 
