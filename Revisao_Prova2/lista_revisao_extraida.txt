@@ -1,0 +1,341 @@
+L
+ISTA DE EXERCÍCIOS 
+–
+ 
+D
+ESENVOLVIMENTO 
+M
+ÓVEL
+ 
+Professor Alex Nunes
+ 
+Lista Número 06 
+-
+ 
+Revisão para a Avaliação Prática
+ 
+Exercícios Práticos
+ 
+1.
+ 
+Crie uma tela de login com fundo 
+#F0E68C
+, dois 
+<TextInput>
+ 
+com os placeholders 
+"Usuário" e "Senha", e um botão com o texto "Acessar" e cor de fundo 
+#2E8B57
+.
+ 
+2.
+ 
+Na tela do exercício anterior, o botão "Acessar" só deve ficar habilitado quando os dois 
+campos estiverem preenchidos (dica: 
+disabled
+ 
+controlado por 
+useState
+). Adicione 
+também um 
+<TouchableOpacity>
+ 
+com o texto "Mostrar senha" que alterna a prop 
+secureTextEntry
+ 
+do campo de senha.
+ 
+3.
+ 
+Crie um 
+Stack.Navigator
+ 
+com pelo menos 2 telas (TelaA e TelaB). Da TelaA, envie um 
+parâmetro (por exemplo, um nome) para a TelaB usando a navegação, e exiba esse parâmetro 
+na TelaB com 
+route.params
+.
+ 
+4.
+ 
+Crie um 
+Tab.Navigator
+ 
+(BottomTab) com pelo menos 2 abas (por exemplo, "Início" e 
+"Perfil"), cada uma com um ícone diferente.
+ 
+5.
+ 
+Combine os dois exercícios anteriores: o 
+Tab.Navigator
+ 
+deve ter pelo menos uma aba 
+cujo conteúdo seja, na verdade, outro 
+Stack.Navigator
+ 
+com 2 telas dentro dele 
+(navegação aninhada).
+ 
+6.
+ 
+Crie um componente pai 
+PainelAvaliacao
+ 
+que mantém uma nota (número) no estado. 
+Ele deve renderizar um filho 
+EstrelaAvaliacao
+, que recebe a nota atual via props 
+(comunicação direta), e um botão "+" que, ao ser pressionado, chama uma função recebida via 
+props para aumentar a nota no pai (comunicação indireta/callback).
+ 
+7.
+ 
+Crie uma lista de tarefas simples (array de objetos com 
+id
+ 
+e 
+texto
+). Cada 
+ItemTarefa
+ 
+filho recebe o texto da tarefa via props e tem um botão "Remover"; ao ser clicado, ele deve 
+chamar uma função 
+onRemover(id)
+ 
+recebida via props para que o componente pai remova 
+a tarefa do estado.
+ 
+8.
+ 
+Crie uma tela de contador onde um 
+<Button>
+ 
+soma 
++5
+ 
+e um 
+<TouchableOpacity>
+ 
+soma 
+-
+2
+ 
+ao valor atual.
+ 
+9.
+ 
+Crie dois contadores independentes na mesma tela (
+ContadorA
+ 
+e 
+ContadorB
+), cada um 
+um componente filho reutilizável que recebe o valor via props e avisa o pai via callback 
+quando o seu 
+<Button>
+ 
+é pressionado 
+—
+ 
+o estado de cada contador deve morar no 
+componente pai, não no filho.
+ 
+
+
+=== PAGINA 2 ===
+
+S0o9L5x4
+
+=== PAGINA 2 ===
+
+10.
+ 
+Dado este "DER" de um cadastro de Livro 
+—
+ 
+titulo
+ 
+(varchar), 
+autor
+ 
+(varchar), 
+ano_publicacao
+ 
+(int), 
+disponivel
+ 
+(varchar) 
+—
+ 
+crie um formulário com um 
+<TextInput>
+ 
+para cada campo, todos vinculados a 
+useState
+, e um botão "Salvar" que 
+mostra um 
+alert
+ 
+com o objeto completo preenchido.
+ 
+11.
+ 
+No formulário do exercício anterior, o botão "Salvar" só deve funcionar (chamar o 
+alert
+) se 
+os campos 
+titulo
+ 
+e 
+autor
+ 
+não estiverem vazios. Caso algum deles esteja vazio, exiba uma 
+mensagem de erro na tela em vez do alert.
+ 
+12.
+ 
+Crie um arquivo 
+livros.json
+ 
+com pelo menos 8 objetos de livros (mesmos campos do 
+exercício 10). Exiba todos os dados de cada item em uma 
+<FlatList>
+.
+ 
+13.
+ 
+Usando o mesmo 
+livros.json
+, crie uma segunda tela cuja 
+<FlatList>
+ 
+exibe apenas o 
+titulo
+ 
+e o 
+autor
+ 
+de cada livro, sem os outros campos.
+ 
+14.
+ 
+Usando um backend simples (pode ser o 
+json
+-
+server
+ 
+com um 
+db.json
+, ou o endpoint 
+que o professor disponibilizar), faça uma requisição 
+GET
+ 
+para um endpoint do tipo 
+/api/livros
+ 
+e exiba o retorno em tela com um 
+<Text>
+.
+ 
+15.
+ 
+Troque a exibição do exercício anterior de 
+<Text>
+ 
+para uma 
+<FlatList>
+, consumindo a 
+lista completa retornada pelo 
+GET
+ 
+dinamicamente 
+—
+ 
+desta vez sem usar um JSON local.
+ 
+16.
+ 
+Crie um formulário (pode reaproveitar o do exercício 10) e, ao pressionar "Salvar", faça uma 
+requisição 
+POST
+ 
+para 
+/api/livros
+ 
+enviando os dados digitados.
+ 
+17.
+ 
+Faça uma requisição 
+PUT
+ 
+(ou 
+PATCH
+) para 
+/api/livros/:id
+, editando um registro 
+existente 
+—
+ 
+pode reaproveitar o formulário já criado, preenchendo
+-
+o primeiro com os dados 
+atuais do item antes de editar.
+ 
+18.
+ 
+Crie um botão "Excluir" em cada item da 
+<FlatList>
+ 
+do exercício 15 que faça uma 
+requisição 
+DELETE
+ 
+para 
+/api/livros/:id
+ 
+e remova o item da lista.
+ 
+19.
+ 
+Crie uma tela simulando um alarme. Use um ícone 
+<MaterialCommunityIcons>
+ 
+com 
+name="bell
+-
+ring"
+ 
+quando o alarme estiver ativado e 
+name="bell
+-
+off"
+ 
+quando 
+estiver desativado. Um 
+<TouchableOpacity>
+ 
+deve alternar esse estado, e o texto do 
+botão deve ser sempre o inverso do estado atual ("Ativar" ou "Desativar"). O alarme deve 
+iniciar desativado.
+ 
+20.
+ 
+Monte um mini
+-
+app que começa em uma tela de login (exercício 1), leva 
+—
+ 
+via navegação 
+(exercícios 3/4) 
+—
+ 
+a uma tela com 
+<FlatList>
+ 
+(exercícios 12/13) alimentada por um 
+backend (exercícios 14/15), com um botão para cadastrar um novo item (exercício 16) usando 
+um formulário controlado (exercício 10). Tente fazer tudo isso do zero, sem consultar os 
+exercícios anteriores, e cronometre o 
+tempo gasto.
+ 
