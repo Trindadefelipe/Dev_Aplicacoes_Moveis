@@ -6,10 +6,7 @@ export default function Contador({ nome, contador, onIncrementar }) {
       <Text>
         {nome} - {contador}
       </Text>
-      <Button
-        title="Incrementar"
-        onPress={onIncrementar}
-      />
+      <Button title="Incrementar" onPress={onIncrementar} />
     </View>
   );
 }
